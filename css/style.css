@@ -1,11 +1,134 @@
 body {
-  font-family: 'Segoe UI', sans-serif;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
 }
 
 .card {
-  border-radius: 12px;
+  border-radius: 15px;
+  border: none;
+  backdrop-filter: blur(10px);
 }
 
+.card-header {
+  border-radius: 15px 15px 0 0 !important;
+  border: none;
+}
+
+/* Estilos para upload de foto */
+.photo-upload-container {
+  display: inline-block;
+}
+
+.photo-preview {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #dee2e6;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.photo-preview:hover {
+  border-color: #0d6efd;
+  transform: scale(1.05);
+}
+
+/* Foto pequena na tabela */
+.foto-tabela {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #dee2e6;
+}
+
+/* Estilos da tabela */
 .table th, .table td {
   vertical-align: middle;
+  border-color: #dee2e6;
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(0, 123, 255, 0.1);
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}
+
+/* Status badges */
+.status-aprovado {
+  background: linear-gradient(45deg, #28a745, #20c997);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+.status-reprovado {
+  background: linear-gradient(45deg, #dc3545, #e74c3c);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+/* Botões customizados */
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-sm {
+  padding: 0.25rem 0.75rem;
+  margin: 0 2px;
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Form labels */
+.form-label {
+  color: #495057;
+  margin-bottom: 0.5rem;
+}
+
+/* Empty state */
+#empty-state i {
+  color: #6c757d;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .photo-preview {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .display-4 {
+    font-size: 2rem;
+  }
+  
+  .table-responsive {
+    font-size: 0.9rem;
+  }
 }
